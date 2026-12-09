@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Maven settings for the HiTorro playground build.
+
+  The upstream app resolves com.hitorro jars from
+  https://raw.githubusercontent.com/geekychris/hitorro-maven/main, which moves on every deploy.
+  This file redirects that repository id to a fixed commit of hitorro-maven so a build is
+  reproducible. get.sh writes the commit into settings.pinned.xml from versions.env
+  (HITORRO_MAVEN_SHA); this template is the source.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+  <mirrors>
+    <mirror>
+      <id>hitorro-maven-pinned</id>
+      <mirrorOf>hitorro-maven</mirrorOf>
+      <url>https://raw.githubusercontent.com/geekychris/hitorro-maven/@HITORRO_MAVEN_SHA@</url>
+    </mirror>
+  </mirrors>
+</settings>

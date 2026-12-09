@@ -1,0 +1,28 @@
+# HiTorro playground with Docker only (no local Java): `docker compose up --build` in this directory,
+# then open http://127.0.0.1:8080/ . The A17 corpus is loaded on start. Stop with `docker compose down`.
+#
+# The app has no authentication (and bundles file-system scanning and git tools), so the port is
+# published on the host's loopback interface only. Don't change that to 0.0.0.0.
+name: hitorro-playground
+
+services:
+  hitorro:
+    build:
+      context: .
+      args:
+        HITORRO_NER_ONNX: ${HITORRO_NER_ONNX:-1}   # 0 = skip the 280 MB multilingual NER model
+    image: search-book-companion/hitorro-playground:local
+    ports:
+      - "127.0.0.1:${HITORRO_PORT:-8080}:8080"
+    volumes:
+      - ../../corpus:/corpus:ro                    # corpus/a17/records.ndjson
+    environment:
+      A17_ENRICH_TAGS: ${A17_ENRICH_TAGS-basic,segmented,ner}
+      A17_LOAD: ${A17_LOAD:-1}
+      HITORRO_HOST_PORT: ${HITORRO_PORT:-8080}
+      JAVA_OPTS: ${JAVA_OPTS:--Xmx2g}
+      # Optional: translation through Ollama running on the host.
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: "no"

@@ -1,0 +1,195 @@
+{
+  "name": "a17_record",
+  "description": "A record of the book's synthetic A17 corpus (Search, Discovery, and Answers). id.did is the record's revision_id (source_id is a location and can repeat across revisions). Extends demo_document, so the playground's Search tab facets (department = record type, classification = status, keywords = assemblies and components) work on it. Identifiers such as A17-004 are indexed as untokenized identifier fields, so they survive analysis intact.",
+  "super": "demo_document",
+  "fields": [
+    {
+      "name": "source_id",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "canonical_id",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "revision_id",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "record_type",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "supersedes",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "duplicate_of",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "conflicts_with",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "valid_from",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "valid_to",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "assemblies",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "components",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "supplier",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "site",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ]
+    },
+    {
+      "name": "materials",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "acl_groups",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "languages",
+      "type": "core_string",
+      "groups": [
+        {
+          "name": "index",
+          "method": "identifier"
+        }
+      ],
+      "vector": true
+    },
+    {
+      "name": "clicks_90d",
+      "type": "core_long",
+      "groups": [
+        {
+          "name": "index",
+          "method": "long"
+        }
+      ]
+    }
+  ]
+}
